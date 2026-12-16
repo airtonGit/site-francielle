@@ -1,0 +1,145 @@
+/* Skin de Natal — ativada por natal.js (html[data-skin=christmas]).
+   Mesma arte e mesma composição da skin dos sites de hotel do Hotel Pro:
+   festão e cantos na capa, letreiro "Boas Festas", seção da época com bokeh,
+   laterais nas telas largas e festão de fechamento no contato.
+   As imagens vêm de variáveis CSS, então só são baixadas com a skin ativa. */
+
+:root[data-skin=christmas] {
+  --natal-vermelho: #a51b2b;
+  --natal-verde: #123a2c;
+  --t800: #8c1726;
+  --t700: #a51b2b;
+  --canto: url(images/natal/corner.webp);
+  --topo: url(images/natal/top.webp);
+  --lado: url(images/natal/side.webp);
+}
+
+.sk { display: block; pointer-events: none; }
+
+/* ---------- Capa ---------- */
+[data-skin=christmas] #hero {
+  --c: clamp(170px, 24vw, 380px);
+  --nav-h: 89px;
+  padding-top: calc(var(--nav-h) + var(--c) * .34);
+  isolation: isolate;
+}
+.sk-top {
+  position: absolute; z-index: 2;
+  top: calc(var(--nav-h) - 6px); left: 0; right: 0;
+  height: calc(var(--c) * .32);
+  background: var(--topo) 50% 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.35));
+}
+.sk-corner {
+  position: absolute; z-index: 3;
+  top: calc(var(--nav-h) - 4px); left: 0;
+  width: var(--c); aspect-ratio: 1;
+  background: var(--canto) 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.35));
+}
+.sk-corner-end { left: auto; right: 0; transform: scaleX(-1); }
+
+.sk-sign {
+  display: block;
+  width: clamp(220px, 30vw, 400px); height: auto;
+  margin: 0 0 1rem -6px;
+  filter: drop-shadow(0 0 5px rgba(60,10,16,.75)) drop-shadow(0 2px 4px rgba(60,10,16,.6));
+}
+[data-skin=christmas] .hero-title em { color: var(--natal-vermelho); }
+[data-skin=christmas] .hero-photo-badge { border-left-color: var(--natal-vermelho); }
+
+/* ---------- Seção da época ---------- */
+.season {
+  padding: 0;
+  color: #f7f2e7;
+  background: #0c3024 url(images/natal/bokeh.webp) 50% 0 / max(100%, 1100px) auto no-repeat;
+}
+.season-art {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 44px) 16px 0;
+}
+.season-art img { display: block; height: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.season-art .arrangement { width: min(94vw, 600px); }
+.season-art .sign { width: min(86vw, 560px); }
+.season-body { padding: 34px 0 56px; }
+.season h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  text-align: center;
+  margin-bottom: .75rem;
+}
+.season-intro {
+  max-width: 58ch; margin-inline: auto;
+  text-align: center; color: #e3e6dc; font-size: 1.1rem; line-height: 1.7;
+}
+.season-dates { display: grid; gap: 16px; margin-top: 2rem; }
+.season-card {
+  display: flex; flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid #d9b25c; border-radius: 14px;
+  box-shadow: 0 0 0 5px rgba(217,178,92,.22);
+  background: #fbf8f0; color: #1c1b19;
+}
+.season-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; }
+.season-when { margin-top: 2px; color: #57534e; font-weight: 600; }
+.season-rule { margin-top: 14px; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+.season-note { margin-top: 8px; color: #57534e; font-size: .92rem; line-height: 1.6; }
+.season-card-strong { background: #e9bf5e linear-gradient(135deg, #f6dc93, #e9bf5e 55%, #f3d382); }
+.season-card-strong .season-when { color: #3d3112; }
+.season-btn {
+  margin-top: 1.25rem; align-self: flex-start;
+  background: var(--natal-verde); color: #fff;
+}
+.season-btn:hover { background: #0a2a1f; transform: translateY(-2px); }
+.season-btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.season-signature {
+  margin-top: 2rem; text-align: center;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 1.15rem; color: #f6dc93;
+}
+@media (min-width: 800px) {
+  .season-dates { grid-template-columns: 1fr 1fr; }
+  .season-body { padding: 44px 0 64px; }
+  .season-card { padding: 30px; }
+}
+
+/* ---------- Laterais (só em telas largas) ---------- */
+[data-skin=christmas] .sk-host { position: relative; }
+.sk-side {
+  position: absolute; z-index: 1; top: 0; bottom: 0; left: 0;
+  width: min(calc((100vw - 1140px) / 2 - 2px), 190px);
+  background: none 0 0 / 100% auto repeat-y;
+  animation: sk-side-in .4s .5s both;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.25));
+  -webkit-mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(transparent, #000 70px, #000 calc(100% - 70px), transparent);
+}
+.sk-side-end { left: auto; right: 0; transform: scaleX(-1); }
+/* A imagem da lateral só entra depois da primeira pintura (vem na animação). */
+@keyframes sk-side-in {
+  0% { opacity: 0; background-image: none; }
+  1% { opacity: 0; background-image: var(--lado); }
+  100% { opacity: 1; background-image: var(--lado); }
+}
+@media (prefers-reduced-motion: reduce) { .sk-side { animation-duration: .01s; } }
+@media (max-width: 1299px) { .sk-side { display: none; } }
+
+/* ---------- Festão de fechamento no contato ---------- */
+[data-skin=christmas] #contato { padding-top: clamp(120px, 14vw, 200px); }
+.sk-closing {
+  position: absolute; z-index: 2; left: 0; right: 0; top: -8px;
+  height: clamp(90px, 11vw, 150px);
+  background: var(--topo) 50% 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.3));
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 992px) {
+  [data-skin=christmas] .hero-content { padding-top: 1rem; }
+}
+@media (max-width: 768px) {
+  [data-skin=christmas] #hero { --c: 120px; --nav-h: 77px; padding-top: calc(var(--nav-h) + 72px); }
+  [data-skin=christmas] .hero-content { padding-top: 0; }
+  .sk-sign { width: min(64vw, 280px); margin: 0 auto 1rem; }
+}
